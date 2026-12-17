@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAN Surprise</title>
+<style>
+body {
+  background: #101827;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 35px;
+}
+main {
+  max-width: 650px;
+  margin: auto;
+  background: #1e293b;
+  padding: 30px;
+  border-radius: 18px;
+}
+textarea {
+  box-sizing: border-box;
+  width: 100%;
+  height: 110px;
+  padding: 12px;
+  margin: 15px 0;
+}
+button, input {
+  padding: 12px;
+  margin: 8px;
+}
+button {
+  cursor: pointer;
+  border: 0;
+  border-radius: 8px;
+}
+#preview {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #000;
+  color: white;
+  z-index: 10;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 25px;
+}
+#preview img {
+  max-width: 90%;
+  max-height: 65vh;
+}
+#preview p {
+  font-size: 32px;
+}
+</style>
+</head>
+<body>
+<main>
+<h1>LAN SURPRISE</h1>
+<p>Panel de creación de mensajes</p>
+
+<h3>Tu mensaje</h3>
+<textarea id="message" placeholder="Escribe aquí..."></textarea>
+
+<h3>Elige una imagen</h3>
+<input type="file" id="image" accept="image/*">
+
+<br>
+<button onclick="showPreview()">Previsualizar</button>
+</main>
+
+<div id="preview">
+<p id="previewText"></p>
+<img id="previewImage">
+<button onclick="closePreview()">Cerrar vista previa</button>
+</div>
+
+<script>
+function showPreview() {
+  const message = document.getElementById('message').value;
+  const file = document.getElementById('image').files[0];
+  const preview = document.getElementById('preview');
+  const img = document.getElementById('previewImage');
+
+  document.getElementById('previewText').textContent = message;
+  img.style.display = 'none';
+
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = e => {
+      img.src = e.target.result;
+      img.style.display = 'block';
+      preview.style.display = 'flex';
+    };
+    reader.readAsDataURL(file);
+  } else {
+    preview.style.display = 'flex';
+  }
+}
+
+function closePreview() {
+  document.getElementById('preview').style.display = 'none';
+}
+</script>
+</body>
+</html>
